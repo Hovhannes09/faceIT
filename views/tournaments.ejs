@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="<%= currentLang %>">
+<head>
+  <%- include('partials/head', { title: t('tournaments_title') }) %>
+</head>
+<body>
+
+  <%- include('partials/sidebar', { activePage: 'tournaments', currentUser }) %>
+
+  <div class="main">
+    <%- include('partials/topbar', { currentUser }) %>
+
+    <div class="tm-content">
+      <div class="tm-columns">
+
+        <section class="faceit-card tm-card">
+          <div class="tm-card-head">
+            <h2><%= t('tournaments_title') %></h2>
+            <span class="tm-sub"><%= tournaments.length %></span>
+          </div>
+
+          <% if (tournaments.length === 0) { %>
+            <div class="tm-empty"><%= t('no_tournaments') %></div>
+          <% } else { %>
+            <% tournaments.forEach((tr) => { %>
+              <a class="tn-row" href="/tournaments/<%= tr.id %>">
+                <span class="tn-name"><%= tr.name %></span>
+                <span class="tn-status tn-status-<%= tr.status %>"><%= t('status_' + tr.status) %></span>
+                <span class="mono tn-count"><%= tr.registered %>/<%= tr.maxTeams %></span>
+              </a>
+            <% }) %>
+          <% } %>
+        </section>
+
+        <div class="tm-side">
+          <% if (isAdmin) { %>
+            <section class="faceit-card tm-card">
+              <div class="tm-card-head"><h2><%= t('create_tournament_title') %></h2></div>
+              <form id="createTournamentForm" class="tm-form" novalidate>
+                <div class="tm-field">
+                  <label for="tName"><%= t('label_tournament_name') %></label>
+                  <input type="text" id="tName" minlength="3" maxlength="40" required autocomplete="off">
+                </div>
+                <div class="tm-field">
+                  <label for="tMax"><%= t('label_max_teams') %></label>
+                  <select id="tMax" class="tn-select">
+                    <option value="4">4</option>
+                    <option value="8" selected>8</option>
+                    <option value="16">16</option>
+                  </select>
+                </div>
+                <div class="tm-alert" id="createAlert" hidden></div>
+                <button type="submit" class="btn-primary tm-btn-full" id="createSubmit"><%= t('btn_create_tournament') %></button>
+              </form>
+            </section>
+          <% } else { %>
+            <section class="faceit-card tm-card">
+              <div class="tm-empty tm-empty-sm"><%= t('tournaments_admin_hint') %></div>
+            </section>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.APP_TOKEN = <%- JSON.stringify(token) %>
+    window.I18N = <%- JSON.stringify({
+      fillAll: t("fill_all_fields"),
+      serverError: t("server_error"),
+      confirmStart: t("confirm_start_tournament"),
+      confirmDelete: t("confirm_delete_tournament"),
+      confirmUnregister: t("confirm_unregister"),
+      scoresInvalid: t("scores_invalid"),
+      scoresDraw: t("scores_draw")
+    }) %>
+  </script>
+  <script src="/js/tournaments.js"></script>
+</body>
+</html>

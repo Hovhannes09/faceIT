@@ -7,6 +7,7 @@ import Tournament from './Tournament.js'
 import TournamentTeam from './TournamentTeam.js'
 import TeamInvite from './TeamInvite.js'
 import Users from './Users.js'
+import TournamentMatch from './TournamentMatch.js'
 
 // ---- User <-> Team -- TeamMember ----
 Users.belongsToMany(Team, { through: TeamMember, foreignKey: 'userId' })
@@ -38,10 +39,18 @@ TeamInvite.belongsTo(Team, { foreignKey: 'teamId' })
 TeamInvite.belongsTo(Users, { as: 'invitee', foreignKey: 'inviteeId' })
 TeamInvite.belongsTo(Users, { as: 'inviter', foreignKey: 'inviterId' })
 
+// ---- TournamentMatch relationships ----	
+
+Tournament.hasMany(TournamentMatch, { foreignKey: 'tournamentId' })
+TournamentMatch.belongsTo(Tournament, { foreignKey: 'tournamentId' })
+TournamentMatch.belongsTo(Team, { as: 'teamA', foreignKey: 'teamAId' })
+TournamentMatch.belongsTo(Team, { as: 'teamB', foreignKey: 'teamBId' })
+TournamentMatch.belongsTo(Team, { as: 'winner', foreignKey: 'winnerId' })
+
 export {
 	Match,
 	MatchPlayer, sequelize, Team,
 	TeamMember, Tournament,
 	TournamentTeam, Users,
-	TeamInvite
+	TeamInvite, TournamentMatch
 }

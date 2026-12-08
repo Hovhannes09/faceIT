@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="<%= currentLang %>">
+<head>
+  <%- include('partials/head', { title: tournament.name }) %>
+</head>
+<body>
+
+  <%- include('partials/sidebar', { activePage: 'tournaments', currentUser }) %>
+
+  <div class="main">
+    <%- include('partials/topbar', { currentUser }) %>
+
+    <div class="tm-content" data-tournament-id="<%= tournament.id %>" id="tournamentRoot">
+
+      <a href="/tournaments" class="tm-back">← <%= t('back_to_tournaments') %></a>
+
+      <section class="faceit-card tm-hero">
+        <div class="tm-hero-text">
+          <h1 class="tm-hero-name"><%= tournament.name %></h1>
+          <div class="tm-hero-meta">
+            <span class="tn-status tn-status-<%= tournament.status %>"><%= t('status_' + tournament.status) %></span>
+            · <%= t('format_single') %>
+          </div>
+        </div>
+        <div class="tm-hero-stats">
+          <div>
+            <span class="tm-hero-num mono"><%= entries.length %>/<%= tournament.maxTeams %></span>
+            <span class="tm-hero-lbl"><%= t('teams_label') %></span>
+          </div>
+        </div>
+      </section>
+
+      <% if (champion) { %>
+        <section class="faceit-card tn-champion">
+          <span class="tn-trophy">🏆</span>
+          <div>
+            <small><%= t('champion_label') %></small>
+            <strong><%= champion %></strong>
+          </div>
+        </section>
+      <% } %>
+
+      <div class="tm-alert" id="tAlert" hidden></div>
+
+      <!-- действия -->
+      <% if (tournament.status === 'registration') { %>
+        <section class="faceit-card tm-card tn-actions">
+          <% if (isCaptain && !isRegistered) { %>
+            <button type="button" class="btn-primary" data-action="register" <%= isFull ? 'disabled' : '' %>><%= isFull ? t('tournament_full') : t('btn_register_team') %></button>
+          <% } else if (isCaptain && isRegistered) { %>
+            <button type="button" class="btn-ghost tm-danger" data-action="unregister"><%= t('btn_unregister_team') %></button>
+          <% } else if (!myTeam) { %>
+            <span class="tm-hint"><%= t('need_team_to_join') %></span>
+          <% } else if (!isCaptain) { %>
+            <span class="tm-hint"><%= t('only_captain_registers') %></span>
+          <% } %>
+
+          <% if (isAdmin) { %>
+            <button type="button" class="btn-primary" data-action="start" <%= entries.length < 2 ? 'disabled' : '' %>><%= t('btn_start_tournament') %></button>
+          <% } %>
+        </section>
+      <% } %>
+      <% if (isAdmin) { %>
+        <div><button type="button" class="btn-ghost tm-danger tm-btn-sm" data-action="delete-tournament"><%= t('btn_delete_tournament') %></button></div>
+      <% } %>
+
+      <!-- участники -->
+      <% if (tournament.status === 'registration') { %>
+        <section class="faceit-card tm-card">
+          <div class="tm-card-head"><h2><%= t('registered_teams') %></h2></div>
+          <% if (entries.length === 0) { %>
+            <div class="tm-empty tm-empty-sm"><%= t('no_teams_registered') %></div>
+          <% } else { %>
+            <% entries.forEach((e) => { %>
+              <div class="tn-team-row">
+                <span class="tm-logo"><%= e.name.slice(0, 2).toUpperCase() %></span>
+                <a href="/teams/<%= e.teamId %>"><%= e.name %></a>
+              </div>
+            <% }) %>
+          <% } %>
+        </section>
+      <% } %>
+
+      <!-- сетка -->
+      <% if (rounds.length) { %>
+        <section class="tn-bracket">
+          <% rounds.forEach((rd) => { %>
+            <div class="tn-round">
+              <div class="tn-round-title">
+                <%= rd.fromEnd === 0 ? t('round_final') : rd.fromEnd === 1 ? t('round_semi') : rd.fromEnd === 2 ? t('round_quarter') : t('round_n') + ' ' + rd.round %>
+              </div>
+              <% rd.matches.forEach((m) => { %>
+                <div class="faceit-card tn-match tn-match-<%= m.status %>">
+                  <div class="tn-side <%= m.winnerId && m.winnerId === m.teamAId ? 'tn-win' : '' %>">
+                    <span><%= m.teamA || (m.teamAId ? '—' : t('tbd')) %></span>
+                    <span class="mono"><%= m.scoreA === null ? '' : m.scoreA %></span>
+                  </div>
+                  <div class="tn-side <%= m.winnerId && m.winnerId === m.teamBId ? 'tn-win' : '' %>">
+                    <span><%= m.teamB || (m.teamBId ? '—' : (m.isBye ? t('bye') : t('tbd'))) %></span>
+                    <span class="mono"><%= m.scoreB === null ? '' : m.scoreB %></span>
+                  </div>
+
+                  <% if (isAdmin && m.status === 'ready' && tournament.status === 'ongoing') { %>
+                    <form class="tn-report" data-match-id="<%= m.id %>">
+                      <input type="number" name="scoreA" min="0" max="99" inputmode="numeric" aria-label="<%= m.teamA %>">
+                      <span>:</span>
+                      <input type="number" name="scoreB" min="0" max="99" inputmode="numeric" aria-label="<%= m.teamB %>">
+                      <button type="submit" class="btn-primary tm-btn-sm"><%= t('btn_save_result') %></button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }) %>
+            </div>
+          <% }) %>
+        </section>
+      <% } %>
+
+    </div>
+  </div>
+
+  <script>
+    window.APP_TOKEN = <%- JSON.stringify(token) %>
+    window.I18N = <%- JSON.stringify({
+      fillAll: t("fill_all_fields"),
+      serverError: t("server_error"),
+      confirmStart: t("confirm_start_tournament"),
+      confirmDelete: t("confirm_delete_tournament"),
+      confirmUnregister: t("confirm_unregister"),
+      scoresInvalid: t("scores_invalid"),
+      scoresDraw: t("scores_draw")
+    }) %>
+  </script>
+  <script src="/js/tournaments.js"></script>
+</body>
+</html>

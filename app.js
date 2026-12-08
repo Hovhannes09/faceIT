@@ -11,6 +11,7 @@ import matchRoutes from "./routes/matchRoutes.js"
 import viewRoutes from "./routes/viewRoutes.js"
 import localeMiddleware from "./middlewares/localMiddleware.js"
 import teamRoutes from "./routes/teamRoutes.js"
+import tournamentRoutes from "./routes/tournamentRoutes.js"
 
 
 import "./migrate.js"
@@ -33,6 +34,9 @@ app.use("/api/auth", authRoutes)
 app.use("/api/matches", matchRoutes)
 app.use("/", viewRoutes)
 app.use("/api/teams", teamRoutes)
+
+app.use("/api/tournaments", tournamentRoutes)
+
 
 const server = createServer(app)
 

@@ -123,5 +123,17 @@
 	"pending_invites": "Ожидают ответа", "no_pending": "Нет ожидающих приглашений",
 	"in_other_team": "Вы уже состоите в другой команде.", "danger_zone": "Управление",
 	"captain_cannot_leave": "Капитан не может выйти — передайте капитанство или удалите команду.",
-	"btn_delete_team": "Удалить команду", "btn_leave_team": "Покинуть команду"
+	"btn_delete_team": "Удалить команду", "btn_leave_team": "Покинуть команду",
+	"tournaments_title": "Турниры", "no_tournaments": "Турниров пока нет", "status_registration": "Регистрация", "status_ongoing": "Идёт", "status_finished": "Завершён",
+	"create_tournament_title": "Создать турнир", "label_tournament_name": "Название турнира", "label_max_teams": "Максимум команд",
+	"btn_create_tournament": "Создать", "tournaments_admin_hint": "Турниры создаёт администратор. Капитан команды может записать свою команду на странице турнира.",
+	"back_to_tournaments": "Все турниры", "format_single": "Олимпийская система (single elimination)", "teams_label": "Команды",
+	"champion_label": "Чемпион", "tournament_full": "Мест нет", "btn_register_team": "Записать команду", "btn_unregister_team": "Отменить участие",
+	"need_team_to_join": "Чтобы участвовать, вступите в команду или создайте свою.", "only_captain_registers": "Команду записывает только капитан.",
+	"btn_start_tournament": "Начать турнир (жеребьёвка)", "btn_delete_tournament": "Удалить турнир", "registered_teams": "Записанные команды",
+	"no_teams_registered": "Пока никто не записался", "round_final": "Финал", "round_semi": "Полуфинал", "round_quarter": "Четвертьфинал", "round_n": "Раунд",
+	"tbd": "Ожидается", "bye": "Проходит без игры", "btn_save_result": "Сохранить",
+	"confirm_start_tournament": "Начать турнир? Регистрация закроется, сетка будет составлена случайно.",
+	"confirm_delete_tournament": "Удалить турнир вместе с сеткой?", "confirm_unregister": "Снять команду с турнира?",
+	"scores_invalid": "Введите счёт обеих команд (целые числа от 0 до 99)", "scores_draw": "Ничья невозможна — у кого-то счёт должен быть больше"
 }

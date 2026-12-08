@@ -123,5 +123,17 @@
 	"pending_invites": "Awaiting reply", "no_pending": "No pending invites",
 	"in_other_team": "You are already in another team.", "danger_zone": "Manage",
 	"captain_cannot_leave": "The captain can't leave — transfer captaincy or delete the team.",
-	"btn_delete_team": "Delete team", "btn_leave_team": "Leave team"
+	"btn_delete_team": "Delete team", "btn_leave_team": "Leave team",
+	"tournaments_title": "Tournaments", "no_tournaments": "No tournaments yet", "status_registration": "Registration", "status_ongoing": "Live", "status_finished": "Finished",
+	"create_tournament_title": "Create a tournament", "label_tournament_name": "Tournament name", "label_max_teams": "Max teams",
+	"btn_create_tournament": "Create", "tournaments_admin_hint": "Tournaments are created by an admin. A team captain can register their team on the tournament page.",
+	"back_to_tournaments": "All tournaments", "format_single": "Single elimination", "teams_label": "Teams",
+	"champion_label": "Champion", "tournament_full": "Full", "btn_register_team": "Register team", "btn_unregister_team": "Withdraw team",
+	"need_team_to_join": "Join or create a team to take part.", "only_captain_registers": "Only the captain can register the team.",
+	"btn_start_tournament": "Start tournament (draw)", "btn_delete_tournament": "Delete tournament", "registered_teams": "Registered teams",
+	"no_teams_registered": "Nobody has registered yet", "round_final": "Final", "round_semi": "Semifinal", "round_quarter": "Quarterfinal", "round_n": "Round",
+	"tbd": "TBD", "bye": "Bye", "btn_save_result": "Save",
+	"confirm_start_tournament": "Start the tournament? Registration will close and the bracket will be drawn randomly.",
+	"confirm_delete_tournament": "Delete the tournament and its bracket?", "confirm_unregister": "Withdraw your team from the tournament?",
+	"scores_invalid": "Enter both scores (whole numbers 0–99)", "scores_draw": "No draws — one team must have the higher score"
 }
