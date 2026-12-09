@@ -25,13 +25,15 @@ export async function sendMail({ to, subject, html, text }) {
 		return { skipped: true }
 	}
 
-	return tr.sendMail({
+	const info = await tr.sendMail({
 		from: process.env.MAIL_FROM || process.env.SMTP_USER,
 		to,
 		subject,
 		text,
 		html,
 	})
+	console.log(`📧 Email sent to ${to}: ${info.messageId}`)
+	return info
 }
 
 export function baseUrl(req) {
