@@ -1,9 +1,10 @@
 import { Op } from "sequelize"
 import { sequelize, Team, TeamMember, TeamInvite, Users } from "../models/index.js"
 import { emitToUser } from "../socket/index.js"
+import { sendMail, baseUrl } from "../email/mailer.js"
+import { teamInviteTemplate } from "../email/templates.js"
 
 export const TEAM_MAX = 5 // 5v5
-
 
 function parseId(value) {
 	const id = Number(value)
@@ -114,6 +115,19 @@ export const inviteMember = async (req, res) => {
 		} catch (err) {
 			console.error("emitToUser failed:", err.message)
 		}
+
+		Users.findByPk(req.userId, { attributes: ["username"] })
+			.then((inviter) => {
+				const mail = teamInviteTemplate({
+					username: target.username,
+					teamName: team.name,
+					inviterName: inviter ? inviter.username : "—",
+					url: `${baseUrl(req)}/teams`,
+					lang: req.cookies?.lang === "en" ? "en" : "ru",
+				})
+				return sendMail({ to: target.email, ...mail })
+			})
+			.catch((err) => console.error("invite email failed:", err.message))
 
 		res.status(201).json({ message: "Invite sent" })
 	} catch (err) {

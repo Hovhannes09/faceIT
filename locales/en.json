@@ -135,5 +135,9 @@
 	"tbd": "TBD", "bye": "Bye", "btn_save_result": "Save",
 	"confirm_start_tournament": "Start the tournament? Registration will close and the bracket will be drawn randomly.",
 	"confirm_delete_tournament": "Delete the tournament and its bracket?", "confirm_unregister": "Withdraw your team from the tournament?",
-	"scores_invalid": "Enter both scores (whole numbers 0–99)", "scores_draw": "No draws — one team must have the higher score"
+	"scores_invalid": "Enter both scores (whole numbers 0–99)", "scores_draw": "No draws — one team must have the higher score",
+	"verify_title": "Email verification", "verify_ok_title": "Email confirmed", "verify_fail_title": "Could not verify",
+	"verify_ok_text": "Thanks! Your email is confirmed.", "verify_expired_text": "The link has expired. Request a new email from your profile.",
+	"verify_invalid_text": "The link is invalid or outdated. Request a new email from your profile.", "verify_go": "Go to the site",
+	"btn_resend_verification": "Resend email", "verification_sent": "Email sent — check your inbox"
 }

@@ -33,6 +33,9 @@
           <div class="pf-badges">
             <span class="pf-badge <%= currentUser.role === 'admin' ? 'pf-badge-admin' : '' %>"><%= currentUser.role === 'admin' ? t('role_admin') : t('role_user') %></span>
             <span class="pf-badge <%= currentUser.isVerified ? 'pf-badge-ok' : 'pf-badge-warn' %>"><%= currentUser.isVerified ? t('verified') : t('not_verified') %></span>
+            <% if (!currentUser.isVerified) { %>
+              <button type="button" class="btn-ghost tm-btn-sm pf-resend" id="resendBtn"><%= t('btn_resend_verification') %></button>
+            <% } %>
           </div>
           <h1 class="pf-name"><%= currentUser.username %></h1>
           <% if (currentUser.fullName) { %>

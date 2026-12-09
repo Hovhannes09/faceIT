@@ -2,7 +2,7 @@ const T = window.I18N
 const $ = (id) => document.getElementById(id)
 const AUTH = { Authorization: `Bearer ${window.APP_TOKEN}` }
 
-const MAX_AVATAR_SIZE = 5 * 1024 * 1024 
+const MAX_AVATAR_SIZE = 5 * 1024 * 1024
 const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 function notify(el, message, ok = false) {
@@ -60,7 +60,7 @@ avatarUploadBtn.addEventListener('click', () => avatarInput.click())
 
 avatarInput.addEventListener('change', async () => {
 	const file = avatarInput.files[0]
-	avatarInput.value = '' 
+	avatarInput.value = ''
 	if (!file) return
 
 	clear(avatarAlert)
@@ -69,7 +69,7 @@ avatarInput.addEventListener('change', async () => {
 	if (file.size > MAX_AVATAR_SIZE) return notify(avatarAlert, T.avatarTooBig)
 
 	const form = new FormData()
-	form.append('avatar', file) 
+	form.append('avatar', file)
 
 	avatarUploadBtn.disabled = true
 	try {
@@ -158,3 +158,16 @@ passwordForm.addEventListener('submit', async (e) => {
 		passwordSubmit.disabled = false
 	}
 })
+
+const resendBtn = $('resendBtn')
+if (resendBtn) {
+	resendBtn.addEventListener('click', async () => {
+		resendBtn.disabled = true
+		try {
+			const result = await request('POST', '/api/auth/resend-verification')
+			resendBtn.textContent = result.ok ? T.verificationSent : errorText(result)
+		} catch {
+			resendBtn.textContent = T.serverError
+		}
+	})
+}

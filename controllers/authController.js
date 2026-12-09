@@ -2,6 +2,7 @@ import joi from 'joi'
 import jwt from 'jsonwebtoken'
 import md5 from 'md5'
 import { Users } from '../models/index.js'
+import { sendVerificationEmail } from "./verifyController.js"
 
 const registerSchema = joi.object({
 	username: joi.string().min(3).max(30).required(),
@@ -36,6 +37,9 @@ export async function register(req, res) {
 		})
 
 		const { password, ...safeUser } = user.toJSON()
+
+		await user.update({ email: value.email, isVerified: false })
+		sendVerificationEmail(user, req)
 
 		res
 			.status(201)
