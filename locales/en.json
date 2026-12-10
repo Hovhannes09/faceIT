@@ -139,5 +139,12 @@
 	"verify_title": "Email verification", "verify_ok_title": "Email confirmed", "verify_fail_title": "Could not verify",
 	"verify_ok_text": "Thanks! Your email is confirmed.", "verify_expired_text": "The link has expired. Request a new email from your profile.",
 	"verify_invalid_text": "The link is invalid or outdated. Request a new email from your profile.", "verify_go": "Go to the site",
-	"btn_resend_verification": "Resend email", "verification_sent": "Email sent — check your inbox"
+	"btn_resend_verification": "Resend email", "verification_sent": "Email sent — check your inbox",
+	"btn_steam_login": "Sign in with Steam", "or_divider": "or",
+	"steam_complete_title": "Finish registration", "steam_complete_sub": "Steam is confirmed. Just fill in your account details.",
+	"btn_finish_registration": "Finish registration", "back_to_login": "Back to login",
+	"steam_failed": "Steam sign-in failed. Please try again.",
+	"steam_section_title": "Steam", "steam_not_linked": "Steam is not linked", "btn_link_steam": "Link Steam", "btn_unlink_steam": "Unlink",
+	"steam_linked_ok": "Steam linked", "steam_taken": "This Steam account is already linked to another user", "steam_unlinked": "Steam unlinked",
+	"confirm_unlink_steam": "Unlink Steam from your account?"
 }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="<%= typeof currentLang !== 'undefined' ? currentLang : 'ru' %>">
+<head>
+  <%- include('partials/head', { title: t('steam_complete_title') }) %>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="faceit-card auth-card">
+      <div class="auth-logo">
+        <div class="logo-mark"></div>
+        CLUTCH
+      </div>
+
+      <div style="display:flex; justify-content:center; margin-bottom: 20px;">
+        <div class="lang-switch">
+          <a href="/lang/ru" class="lang-btn <%= currentLang === 'ru' ? 'active' : '' %>">RU</a>
+          <a href="/lang/en" class="lang-btn <%= currentLang === 'en' ? 'active' : '' %>">EN</a>
+        </div>
+      </div>
+
+      <h1 class="auth-title"><%= t('steam_complete_title') %></h1>
+      <p class="auth-sub"><%= t('steam_complete_sub') %></p>
+      <p class="steam-id-line">Steam ID: <span class="mono"><%= typeof steamId !== 'undefined' ? steamId : '' %></span></p>
+
+      <div class="auth-error" id="errorBox"></div>
+
+      <form id="steamForm">
+        <div class="form-group">
+          <label><%= t('label_username') %></label>
+          <input type="text" id="username" required minlength="3" maxlength="30" value="<%= typeof suggestedUsername !== 'undefined' ? suggestedUsername : '' %>" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label><%= t('label_fullname') %></label>
+          <input type="text" id="fullName" required minlength="3" maxlength="50" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label><%= t('label_email') %></label>
+          <input type="email" id="email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label><%= t('label_password') %></label>
+          <input type="password" id="password" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-primary" id="submitBtn" style="width:100%; justify-content:center;"><%= t('btn_finish_registration') %></button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/login"><%= t('back_to_login') %></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.I18N = <%- JSON.stringify({ serverError: t('server_error'), fillAll: t('fill_all_fields') }) %>
+  </script>
+  <script src="/js/steam-complete.js"></script>
+</body>
+</html>

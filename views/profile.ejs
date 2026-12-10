@@ -18,7 +18,7 @@
         <div class="pf-avatar-col">
           <div class="avatar-frame-neon pf-avatar">
             <img id="avatarImg" src="<%= currentUser.avatarUrl || '' %>" alt="" <%= currentUser.avatarUrl ? '' : 'hidden' %>>
-            <div class="avatar-fallback" id="avatarFallback" <%= currentUser.avatarUrl ? 'hidden' : '' %>><%= currentUser.username.slice(0, 2).toUpperCase() %></div>
+            <div class="avatar-fallback" id="avatarFallback" <%= currentUser.avatarUrl ? '' : 'hidden' %>><%= currentUser.username.slice(0, 2).toUpperCase() %></div>
           </div>
 
           <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
@@ -125,6 +125,20 @@
               <div class="pf-alert" id="profileAlert" hidden></div>
               <button type="submit" class="btn-primary pf-submit" id="profileSubmit"><%= t('btn_save') %></button>
             </form>
+          </section>
+
+          <section class="faceit-card pf-card">
+            <h2><%= t('steam_section_title') %></h2>
+            <div class="pf-steam">
+              <% if (currentUser.steamId) { %>
+                <a class="pf-steam-link" href="https://steamcommunity.com/profiles/<%= currentUser.steamId %>" target="_blank" rel="noopener"><%= currentUser.steamId %></a>
+                <button type="button" class="btn-ghost tm-btn-sm" id="unlinkSteam"><%= t('btn_unlink_steam') %></button>
+              <% } else { %>
+                <span><%= t('steam_not_linked') %></span>
+                <a class="btn-primary tm-btn-sm" href="/auth/steam?intent=link"><%= t('btn_link_steam') %></a>
+              <% } %>
+            </div>
+            <% if (typeof steamFlash !== 'undefined' && steamFlash) { %><div class="pf-alert <%= steamFlash === 'linked' ? 'ok' : 'err' %>"><%= steamFlash === 'linked' ? t('steam_linked_ok') : t('steam_taken') %></div><% } %>
           </section>
 
           <section class="faceit-card pf-card">

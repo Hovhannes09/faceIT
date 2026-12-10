@@ -1100,3 +1100,10 @@
 .vf-card p{color:var(--text-dim);margin:0 0 22px;line-height:1.5}
 .vf-btn{display:inline-block;text-decoration:none;padding:12px 24px}
 .pf-resend{margin-left:10px}
+.btn-steam{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin-top:12px;padding:11px 16px;border-radius:8px;background:#1b2838;border:1px solid #2a475e;color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
+.btn-steam:hover{background:#2a475e}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:var(--text-faint);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.steam-id-line{text-align:center;color:var(--text-dim);font-size:13px;margin:-12px 0 18px}
+.pf-steam{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pf-steam a.pf-steam-link{color:var(--accent-2);font-weight:600;text-decoration:none}

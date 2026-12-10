@@ -139,5 +139,12 @@
 	"verify_title": "Подтверждение почты", "verify_ok_title": "Почта подтверждена", "verify_fail_title": "Не удалось подтвердить",
 	"verify_ok_text": "Спасибо! Ваш email подтверждён.", "verify_expired_text": "Срок действия ссылки истёк. Запросите новое письмо в профиле.",
 	"verify_invalid_text": "Ссылка недействительна или уже устарела. Запросите новое письмо в профиле.", "verify_go": "Перейти на сайт",
-	"btn_resend_verification": "Отправить письмо снова", "verification_sent": "Письмо отправлено — проверьте почту"
+	"btn_resend_verification": "Отправить письмо снова", "verification_sent": "Письмо отправлено — проверьте почту",
+	"btn_steam_login": "Войти через Steam", "or_divider": "или",
+	"steam_complete_title": "Завершите регистрацию", "steam_complete_sub": "Steam подтверждён. Осталось указать данные аккаунта.",
+	"btn_finish_registration": "Завершить регистрацию", "back_to_login": "Вернуться ко входу",
+	"steam_failed": "Не удалось войти через Steam. Попробуйте ещё раз.",
+	"steam_section_title": "Steam", "steam_not_linked": "Steam не привязан", "btn_link_steam": "Привязать Steam", "btn_unlink_steam": "Отвязать",
+	"steam_linked_ok": "Steam привязан", "steam_taken": "Этот Steam уже привязан к другому аккаунту", "steam_unlinked": "Steam отвязан",
+	"confirm_unlink_steam": "Отвязать Steam от аккаунта?"
 }
